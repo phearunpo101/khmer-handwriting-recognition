@@ -1,0 +1,36 @@
+# Experiment A: Baseline CRNN + CTC (No Data Augmentation)
+experiment:
+  name: exp_a_baseline
+  seed: 42
+  output_dir: experiments/baseline
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  vocab_path: data/processed/vocab.json
+  img_height: 64
+  max_width: 1280
+  min_width: 32
+  num_workers: 2
+  pin_memory: true
+  augment: false
+
+model:
+  in_channels: 1
+  hidden_size: 256
+  num_lstm_layers: 2
+  dropout: 0.25
+  cnn_dropout: 0.10
+
+training:
+  epochs: 50
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  grad_clip: 5.0
+  scheduler: reduce_on_plateau
+  lr_factor: 0.5
+  lr_patience: 4
+  min_lr: 0.00001
+  early_stopping_patience: 10
+  use_amp: true

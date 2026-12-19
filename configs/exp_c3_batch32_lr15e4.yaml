@@ -1,0 +1,49 @@
+# Experiment C3: Larger Batch Size (32) + Learning Rate (1.5e-3) + Augmentation
+experiment:
+  name: exp_c3_batch32_lr15e4
+  seed: 42
+  output_dir: experiments/hyperparameters/c3_batch32_lr15e4
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  vocab_path: data/processed/vocab.json
+  img_height: 64
+  max_width: 1280
+  min_width: 32
+  num_workers: 2
+  pin_memory: true
+  augment: true
+
+augmentation:
+  rotation_deg: 2.5
+  rotation_prob: 0.5
+  shear_range: 0.08
+  scale_x_range: [0.92, 1.08]
+  geometric_prob: 0.5
+  brightness_delta: 20.0
+  contrast_range: [0.85, 1.15]
+  photometric_prob: 0.6
+  blur_prob: 0.25
+  noise_prob: 0.25
+  morph_prob: 0.20
+
+model:
+  in_channels: 1
+  hidden_size: 256
+  num_lstm_layers: 2
+  dropout: 0.25
+  cnn_dropout: 0.10
+
+training:
+  epochs: 60
+  batch_size: 32
+  learning_rate: 0.0015
+  weight_decay: 0.0001
+  grad_clip: 5.0
+  scheduler: reduce_on_plateau
+  lr_factor: 0.5
+  lr_patience: 5
+  min_lr: 0.00001
+  early_stopping_patience: 12
+  use_amp: true

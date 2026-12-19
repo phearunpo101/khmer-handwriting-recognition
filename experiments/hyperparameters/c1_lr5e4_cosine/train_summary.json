@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp_c1_lr5e4_cosine",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_parameters": 10599474,
+  "epochs_completed": 60,
+  "total_training_sec": 1750.88,
+  "best_epoch": 47,
+  "best_val_cer": 0.21565,
+  "best_val_wer_whitespace": 0.83951,
+  "best_val_wer_cluster": 0.31775,
+  "best_val_exact_acc": 0.03093,
+  "best_val_loss": 1.23012,
+  "augment": true,
+  "hidden_size": 256,
+  "batch_size": 16,
+  "learning_rate": 0.0005,
+  "seed": 42
+}

@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp_a_baseline",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_parameters": 10599474,
+  "epochs_completed": 50,
+  "total_training_sec": 1504.56,
+  "best_epoch": 48,
+  "best_val_cer": 0.2426,
+  "best_val_wer_whitespace": 0.875,
+  "best_val_wer_cluster": 0.35536,
+  "best_val_exact_acc": 0.05155,
+  "best_val_loss": 1.61093,
+  "augment": false,
+  "hidden_size": 256,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "seed": 42
+}

@@ -1,0 +1,379 @@
+{
+  "checkpoint": "models\\best_model.pt",
+  "split": "test",
+  "device": "cuda",
+  "num_parameters": 10599474,
+  "metrics": {
+    "cer": 0.24337,
+    "wer_whitespace": 0.81054,
+    "wer_cluster": 0.33112,
+    "exact_line_accuracy": 0.04844,
+    "num_samples": 289
+  },
+  "inference_time_ms": {
+    "mean": 18.191,
+    "median": 18.289,
+    "p95": 23.948,
+    "measured_samples": 50
+  },
+  "error_breakdown": {
+    "total_ref_chars": 13054,
+    "substitutions": 1202,
+    "deletions": 1622,
+    "insertions": 353,
+    "total_edits": 3177,
+    "cer": 0.2433736785659568,
+    "top_confusions": [
+      {
+        "ref": "ន",
+        "pred": "ទ",
+        "count": 11
+      },
+      {
+        "ref": "ល",
+        "pred": "ស",
+        "count": 10
+      },
+      {
+        "ref": "ក",
+        "pred": "ត",
+        "count": 10
+      },
+      {
+        "ref": "ដ",
+        "pred": "ត",
+        "count": 9
+      },
+      {
+        "ref": "ស",
+        "pred": "ប",
+        "count": 9
+      },
+      {
+        "ref": "ម",
+        "pred": "ប",
+        "count": 9
+      },
+      {
+        "ref": "ន",
+        "pred": "ម",
+        "count": 8
+      },
+      {
+        "ref": "ស",
+        "pred": "ល",
+        "count": 8
+      },
+      {
+        "ref": "គ",
+        "pred": "ក",
+        "count": 7
+      },
+      {
+        "ref": "អ",
+        "pred": "ម",
+        "count": 7
+      },
+      {
+        "ref": "គ",
+        "pred": "ត",
+        "count": 7
+      },
+      {
+        "ref": "ង",
+        "pred": "ម",
+        "count": 6
+      },
+      {
+        "ref": "ប",
+        "pred": "ម",
+        "count": 6
+      },
+      {
+        "ref": "ប",
+        "pred": "ក",
+        "count": 6
+      },
+      {
+        "ref": "ត",
+        "pred": "ក",
+        "count": 6
+      },
+      {
+        "ref": "រ",
+        "pred": "ា",
+        "count": 5
+      },
+      {
+        "ref": "ង",
+        "pred": "ន",
+        "count": 5
+      },
+      {
+        "ref": "ឹ",
+        "pred": "ិ",
+        "count": 5
+      },
+      {
+        "ref": "ិ",
+        "pred": "ឹ",
+        "count": 5
+      },
+      {
+        "ref": "ប",
+        "pred": "ស",
+        "count": 5
+      }
+    ]
+  },
+  "length_bucket_analysis": [
+    {
+      "bucket": "Short (1-25)",
+      "count": 61,
+      "cer": 0.14588,
+      "exact_acc": 0.21311
+    },
+    {
+      "bucket": "Medium (26-50)",
+      "count": 107,
+      "cer": 0.21777,
+      "exact_acc": 0.00935
+    },
+    {
+      "bucket": "Long (51-80)",
+      "count": 112,
+      "cer": 0.24188,
+      "exact_acc": 0.0
+    },
+    {
+      "bucket": "Very Long (81+)",
+      "count": 9,
+      "cer": 0.4738,
+      "exact_acc": 0.0
+    }
+  ],
+  "best_samples": [
+    {
+      "id": "1496",
+      "file_name": "1496.jpg",
+      "target": "1,អ្នកស្រុកខ្ញុំមានស្រែចម្ការ។",
+      "prediction": "1,អ្នកស្រុកខ្ញុំមានស្រែចម្ការ។",
+      "target_len": 30,
+      "pred_len": 30,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "172",
+      "file_name": "172.jpg",
+      "target": "I ចូលពន្យល់ពាក្យ",
+      "prediction": "I ចូលពន្យល់ពាក្យ",
+      "target_len": 16,
+      "pred_len": 16,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "192",
+      "file_name": "192.jpg",
+      "target": "ចោទនិងដោះស្រាយ។",
+      "prediction": "ចោទនិងដោះស្រាយ។",
+      "target_len": 15,
+      "pred_len": 15,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "540",
+      "file_name": "540.jpg",
+      "target": "លើពិតប្រាកដមែនន",
+      "prediction": "លើពិតប្រាកដមែនន",
+      "target_len": 15,
+      "pred_len": 15,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "800",
+      "file_name": "800.jpg",
+      "target": "សេចក្តីអធិប្បាយ",
+      "prediction": "សេចក្តីអធិប្បាយ",
+      "target_len": 15,
+      "pred_len": 15,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "1203",
+      "file_name": "1203.jpg",
+      "target": "I ពន្យល់ពាក្យ",
+      "prediction": "I ពន្យល់ពាក្យ",
+      "target_len": 13,
+      "pred_len": 13,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "561",
+      "file_name": "561.jpg",
+      "target": "+គុណនាមចង្អុល",
+      "prediction": "+គុណនាមចង្អុល",
+      "target_len": 13,
+      "pred_len": 13,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "1325",
+      "file_name": "1325.jpg",
+      "target": "I ពន្យល់ពាក្យ",
+      "prediction": "I ពន្យល់ពាក្យ",
+      "target_len": 13,
+      "pred_len": 13,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "197",
+      "file_name": "197.jpg",
+      "target": "គុណនាមមាន6",
+      "prediction": "គុណនាមមាន6",
+      "target_len": 10,
+      "pred_len": 10,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    },
+    {
+      "id": "154",
+      "file_name": "154.jpg",
+      "target": "III ចម្លើយ",
+      "prediction": "III ចម្លើយ",
+      "target_len": 10,
+      "pred_len": 10,
+      "edit_distance": 0,
+      "cer": 0.0,
+      "exact_match": 1
+    }
+  ],
+  "worst_samples": [
+    {
+      "id": "177",
+      "file_name": "177.jpg",
+      "target": "II",
+      "prediction": "2Iច",
+      "target_len": 2,
+      "pred_len": 3,
+      "edit_distance": 2,
+      "cer": 1.0,
+      "exact_match": 0
+    },
+    {
+      "id": "2184",
+      "file_name": "2184.jpg",
+      "target": "មុននិងឈានចូលដល់ការមកស្រាយយើងកប្បីសិក្សាស្វែងយល់គន្លិះពាក្យ",
+      "prediction": "មួយចំនសពពាក្យព្រួយបារម្ភាននយថាការកុង្ឪាចពក្យ",
+      "target_len": 58,
+      "pred_len": 44,
+      "edit_distance": 45,
+      "cer": 0.77586,
+      "exact_match": 0
+    },
+    {
+      "id": "2183",
+      "file_name": "2183.jpg",
+      "target": "មុននិងឈានចូលដល់ការមកស្រាយយើងកប្បីសិក្សាស្វែងយល់គន្លិះពាក្យមួយចំនួនសិនពាក្យ ព្រួបារម្ភ មានន័យថាការភ័យ។និងពាក្យថ្កុំថ្កើង មានន័យថាការីកចម្រើន។ដូចនេះប្រធានខាងលើមានន័យថា",
+      "prediction": "មុននិងឈានចូលដពការបកស្រាប។យើងកម្បីសិក្ាសនយកគនភាក",
+      "target_len": 165,
+      "pred_len": 47,
+      "edit_distance": 125,
+      "cer": 0.75758,
+      "exact_match": 0
+    },
+    {
+      "id": "2164",
+      "file_name": "2164.jpg",
+      "target": "III",
+      "prediction": "I",
+      "target_len": 3,
+      "pred_len": 1,
+      "edit_distance": 2,
+      "cer": 0.66667,
+      "exact_match": 0
+    },
+    {
+      "id": "619",
+      "file_name": "619.jpg",
+      "target": "បាត់បង់ទ្រព្យសម្បត្តិថែមទៀតតែបើយើងខិតខំរៀនសូត្រឪ្យយើង",
+      "prediction": "បាក់បង់ស្រលួកមកតធមបទៀកើយើងខតែខំសិ្សាររៀនសួឪ្យចប្រកហើយយើង",
+      "target_len": 53,
+      "pred_len": 56,
+      "edit_distance": 35,
+      "cer": 0.66038,
+      "exact_match": 0
+    },
+    {
+      "id": "1488",
+      "file_name": "1488.jpg",
+      "target": "3.នាមមានសាធារណគឺនាមសម្តែងសភាពលក្ខណះ",
+      "prediction": "ឧនាមករណ៏ឬករណនាគឺជានាមសំរាបសំដែងសមភាពមអលក្ខណះ",
+      "target_len": 35,
+      "pred_len": 44,
+      "edit_distance": 23,
+      "cer": 0.65714,
+      "exact_match": 0
+    },
+    {
+      "id": "161",
+      "file_name": "161.jpg",
+      "target": "+គុណនាមសំណួរជាចង្អុលជាគុណនាម សម្រាប់ប្រាប់កន្លែងជិត ឬឆ្ងាយ។",
+      "prediction": "+គុណនាមមិនច្បាស់ជាគុណនាមដែលប្របំពីសេចក្តីមិនពិសប្រាកដ។",
+      "target_len": 59,
+      "pred_len": 54,
+      "edit_distance": 37,
+      "cer": 0.62712,
+      "exact_match": 0
+    },
+    {
+      "id": "2181",
+      "file_name": "2181.jpg",
+      "target": "អញ្ចឹងហើយពេលដែលយើងត្រូវមើលថែគាត់ឪ្យបានល្អវិញ",
+      "prediction": "អពញ្ចិងពេលដែលយើងធំដឹងក្ដហើយងបយើងត្រូវមើលថែគាតយរបាលល្អវិ",
+      "target_len": 44,
+      "pred_len": 55,
+      "edit_distance": 27,
+      "cer": 0.61364,
+      "exact_match": 0
+    },
+    {
+      "id": "1870",
+      "file_name": "1870.jpg",
+      "target": "លើមណរហាគសួមឪ្យជួបប្រទះតែសេចក្តី ហើយសូមឪ្យឆាប់ជួបប្រទះនិងកន្លែង",
+      "prediction": "លើរពាសានសួឪ្យផួយប្រនតែសេចក្តីសុខពើសនឪទ់ជរនេះឯកលួជំនើពម",
+      "target_len": 62,
+      "pred_len": 54,
+      "edit_distance": 37,
+      "cer": 0.59677,
+      "exact_match": 0
+    },
+    {
+      "id": "2185",
+      "file_name": "2185.jpg",
+      "target": "មួយចំនួនសិនពាក្យ ព្រួបារម្ភ មានន័យថាការភ័យ។និងពាក្យថ្កុំថ្កើង មានន័យថាការីកចម្រើន។ដូចនេះប្រធានខាងលើមានន័យថា",
+      "prediction": "ខ្កុំថកែវញែមានន័យថាការរីកចម្រើន។ដូចនះប្រថានខាងលើមាន័យងា",
+      "target_len": 107,
+      "pred_len": 55,
+      "edit_distance": 62,
+      "cer": 0.57944,
+      "exact_match": 0
+    }
+  ]
+}

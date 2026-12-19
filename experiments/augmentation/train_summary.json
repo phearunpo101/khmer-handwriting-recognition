@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp_b_augmentation",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_parameters": 10599474,
+  "epochs_completed": 54,
+  "total_training_sec": 1636.47,
+  "best_epoch": 42,
+  "best_val_cer": 0.2158,
+  "best_val_wer_whitespace": 0.85031,
+  "best_val_wer_cluster": 0.31136,
+  "best_val_exact_acc": 0.05842,
+  "best_val_loss": 1.21057,
+  "augment": true,
+  "hidden_size": 256,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "seed": 42
+}

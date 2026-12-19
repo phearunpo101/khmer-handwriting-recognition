@@ -1,0 +1,8 @@
+﻿Condition,CER (%),Cluster WER (%),Segment WER (%),Exact Line Acc (%)
+Clean Held-Out Test (14 unseen pages),24.31,33.24,81.34,4.84
+Mild Rotation (+2.5 deg),29.56,39.44,83.33,4.84
+Mild Rotation (-2.5 deg),30.05,39.53,83.05,5.19
+Low-Contrast Scan (0.75x + 45),24.44,33.56,81.91,5.19
+Slight Camera Blur (sigma=1.0),24.97,34.01,81.2,4.5
+Thicker Pen Strokes (erode 2x2),24.98,34.49,82.05,4.15
+Thinner Pen Strokes (dilate 2x2),25.3,34.83,82.48,4.84

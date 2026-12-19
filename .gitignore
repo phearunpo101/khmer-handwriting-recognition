@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset (re-download with: python src/download_data.py --output-dir data/raw)
+data/raw/
+data/processed/*
+!data/processed/vocab.json
+*.parquet
+
+# Model checkpoints (large). Only the slim final model is tracked.
+*.pt
+*.pth
+*.ckpt
+*.onnx
+!models/best_model.pt
+
+# Logs, IDE & OS
+*.log
+runs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+~$*

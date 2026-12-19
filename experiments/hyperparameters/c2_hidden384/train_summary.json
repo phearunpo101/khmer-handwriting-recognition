@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp_c2_hidden384",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_parameters": 13778482,
+  "epochs_completed": 60,
+  "total_training_sec": 1855.76,
+  "best_epoch": 60,
+  "best_val_cer": 0.2158,
+  "best_val_wer_whitespace": 0.8534,
+  "best_val_wer_cluster": 0.30976,
+  "best_val_exact_acc": 0.0378,
+  "best_val_loss": 1.53949,
+  "augment": true,
+  "hidden_size": 384,
+  "batch_size": 16,
+  "learning_rate": 0.001,
+  "seed": 42
+}

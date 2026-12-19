@@ -1,0 +1,19 @@
+{
+  "experiment_name": "exp_c3_batch32_lr15e4",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "num_parameters": 10599474,
+  "epochs_completed": 60,
+  "total_training_sec": 1544.15,
+  "best_epoch": 59,
+  "best_val_cer": 0.21325,
+  "best_val_wer_whitespace": 0.83951,
+  "best_val_wer_cluster": 0.31005,
+  "best_val_exact_acc": 0.04467,
+  "best_val_loss": 1.38804,
+  "augment": true,
+  "hidden_size": 256,
+  "batch_size": 32,
+  "learning_rate": 0.0015,
+  "seed": 42
+}

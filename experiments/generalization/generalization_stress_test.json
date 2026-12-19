@@ -1,0 +1,51 @@
+[
+  {
+    "Condition": "Clean Held-Out Test (14 unseen pages)",
+    "CER (%)": 24.31,
+    "Cluster WER (%)": 33.24,
+    "Segment WER (%)": 81.34,
+    "Exact Line Acc (%)": 4.84
+  },
+  {
+    "Condition": "Mild Rotation (+2.5 deg)",
+    "CER (%)": 29.56,
+    "Cluster WER (%)": 39.44,
+    "Segment WER (%)": 83.33,
+    "Exact Line Acc (%)": 4.84
+  },
+  {
+    "Condition": "Mild Rotation (-2.5 deg)",
+    "CER (%)": 30.05,
+    "Cluster WER (%)": 39.53,
+    "Segment WER (%)": 83.05,
+    "Exact Line Acc (%)": 5.19
+  },
+  {
+    "Condition": "Low-Contrast Scan (0.75x + 45)",
+    "CER (%)": 24.44,
+    "Cluster WER (%)": 33.56,
+    "Segment WER (%)": 81.91,
+    "Exact Line Acc (%)": 5.19
+  },
+  {
+    "Condition": "Slight Camera Blur (sigma=1.0)",
+    "CER (%)": 24.97,
+    "Cluster WER (%)": 34.01,
+    "Segment WER (%)": 81.2,
+    "Exact Line Acc (%)": 4.5
+  },
+  {
+    "Condition": "Thicker Pen Strokes (erode 2x2)",
+    "CER (%)": 24.98,
+    "Cluster WER (%)": 34.49,
+    "Segment WER (%)": 82.05,
+    "Exact Line Acc (%)": 4.15
+  },
+  {
+    "Condition": "Thinner Pen Strokes (dilate 2x2)",
+    "CER (%)": 25.3,
+    "Cluster WER (%)": 34.83,
+    "Segment WER (%)": 82.48,
+    "Exact Line Acc (%)": 4.84
+  }
+]

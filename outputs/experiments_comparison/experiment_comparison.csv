@@ -1,0 +1,6 @@
+﻿Experiment,Augment,Hidden,Batch,LR,Params,Best Epoch,Epochs,Val CER (%),Val Cluster WER (%),Val Segment WER (%),Val Exact Acc (%),Train Time (s),Checkpoint
+"Exp C3: Batch=32, LR=1.5e-3",Yes,256,32,0.0015,10599474,59,60,21.32,31.0,83.95,4.47,1544.2,experiments\hyperparameters\c3_batch32_lr15e4\best_model.pt
+Exp C1: LR=5e-4 + Cosine,Yes,256,16,0.0005,10599474,47,60,21.57,31.77,83.95,3.09,1750.9,experiments\hyperparameters\c1_lr5e4_cosine\best_model.pt
+Exp C2: Hidden=384,Yes,384,16,0.001,13778482,60,60,21.58,30.98,85.34,3.78,1855.8,experiments\hyperparameters\c2_hidden384\best_model.pt
+Exp B: Data Augmentation,Yes,256,16,0.001,10599474,42,54,21.58,31.14,85.03,5.84,1636.5,experiments\augmentation\best_model.pt
+Exp A: Baseline (No Aug),No,256,16,0.001,10599474,48,50,24.26,35.54,87.5,5.16,1504.6,experiments\baseline\best_model.pt

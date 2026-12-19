@@ -1,0 +1,149 @@
+{
+  "dataset": "Thareah/khmer-handwriting",
+  "total_samples": 2891,
+  "train_vocab_size_without_blank": 113,
+  "train_vocab_num_classes_with_blank": 114,
+  "splits": {
+    "train": {
+      "num_samples": 2311,
+      "unique_image_hashes": 2311,
+      "within_split_duplicate_images": 0,
+      "corrupt_images": 0,
+      "empty_transcriptions": 0,
+      "non_nfc_raw_labels": 0,
+      "image_modes": {
+        "L": 2311
+      },
+      "unique_chars": 113,
+      "total_chars": 99268,
+      "width": {
+        "min": 83,
+        "median": 1700.0,
+        "mean": 1603.9125919515361,
+        "p95": 2513.5,
+        "max": 3736
+      },
+      "height": {
+        "min": 111,
+        "median": 111.0,
+        "mean": 111.3457377758546,
+        "p95": 112.0,
+        "max": 112
+      },
+      "aspect_ratio": {
+        "min": 0.7477477477477478,
+        "median": 15.252252252252251,
+        "mean": 14.406030040982442,
+        "p95": 22.56953828828829,
+        "max": 33.357142857142854
+      },
+      "text_length": {
+        "min": 1,
+        "median": 45.0,
+        "mean": 42.954565123323235,
+        "p95": 74.0,
+        "max": 102
+      },
+      "ctc_timesteps_shorter_than_label": 0
+    },
+    "validation": {
+      "num_samples": 291,
+      "unique_image_hashes": 291,
+      "within_split_duplicate_images": 0,
+      "corrupt_images": 0,
+      "empty_transcriptions": 0,
+      "non_nfc_raw_labels": 0,
+      "image_modes": {
+        "L": 291
+      },
+      "unique_chars": 99,
+      "total_chars": 13318,
+      "width": {
+        "min": 129,
+        "median": 1713.0,
+        "mean": 1594.0103092783504,
+        "p95": 2486.5,
+        "max": 3570
+      },
+      "height": {
+        "min": 111,
+        "median": 111.0,
+        "mean": 111.31615120274914,
+        "p95": 112.0,
+        "max": 112
+      },
+      "aspect_ratio": {
+        "min": 1.162162162162162,
+        "median": 15.414414414414415,
+        "mean": 14.32104987903957,
+        "p95": 22.245535714285715,
+        "max": 32.16216216216216
+      },
+      "text_length": {
+        "min": 1,
+        "median": 52.0,
+        "mean": 45.766323024054984,
+        "p95": 73.0,
+        "max": 90
+      },
+      "ctc_timesteps_shorter_than_label": 0
+    },
+    "test": {
+      "num_samples": 289,
+      "unique_image_hashes": 289,
+      "within_split_duplicate_images": 0,
+      "corrupt_images": 0,
+      "empty_transcriptions": 0,
+      "non_nfc_raw_labels": 0,
+      "image_modes": {
+        "L": 289
+      },
+      "unique_chars": 98,
+      "total_chars": 13054,
+      "width": {
+        "min": 159,
+        "median": 1795.0,
+        "mean": 1647.4809688581315,
+        "p95": 2487.199999999999,
+        "max": 3075
+      },
+      "height": {
+        "min": 111,
+        "median": 111.0,
+        "mean": 111.32179930795847,
+        "p95": 112.0,
+        "max": 112
+      },
+      "aspect_ratio": {
+        "min": 1.4324324324324325,
+        "median": 16.126126126126128,
+        "mean": 14.799909987842511,
+        "p95": 22.32779922779921,
+        "max": 27.65765765765766
+      },
+      "text_length": {
+        "min": 2,
+        "median": 45.0,
+        "mean": 45.16955017301038,
+        "p95": 76.59999999999997,
+        "max": 165
+      },
+      "ctc_timesteps_shorter_than_label": 0
+    }
+  },
+  "cross_split_integrity": {
+    "image_hash_overlap_train_val": 0,
+    "image_hash_overlap_train_test": 0,
+    "image_hash_overlap_val_test": 0,
+    "exact_text_overlap_train_val": 13,
+    "exact_text_overlap_train_test": 28,
+    "val_chars_unseen_in_train": [
+      "'",
+      "—"
+    ],
+    "test_chars_unseen_in_train": [
+      "/",
+      "J"
+    ]
+  }
+}
