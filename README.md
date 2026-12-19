@@ -19,16 +19,18 @@ KhmerWrite AI recognizes a single handwritten Khmer text-line image and outputs 
 
 ## 2. Project Structure
 
+Items marked `*` are created locally (by downloading the dataset or training) and are not stored in the repository.
+
 ```text
-KhmerWrite-AI/
+khmer-handwriting-recognition/
 ├── configs/                 # Reproducible YAML configs (Exp A, B, C1, C2, C3)
 ├── data/
-│   ├── raw/                 # Downloaded Thareah/khmer-handwriting dataset
-│   └── processed/           # vocab.json and dataset_metadata.csv
+│   ├── raw/                 # * Downloaded Thareah/khmer-handwriting dataset
+│   └── processed/           # vocab.json (+ * dataset_metadata.csv)
 ├── experiments/
-│   ├── baseline/            # Exp A checkpoints, logs, curves
-│   ├── augmentation/        # Exp B checkpoints, logs, curves
-│   ├── hyperparameters/     # Exp C1, C2, C3 checkpoints, logs, curves
+│   ├── baseline/            # Exp A logs, curves (+ * checkpoints)
+│   ├── augmentation/        # Exp B logs, curves (+ * checkpoints)
+│   ├── hyperparameters/     # Exp C1, C2, C3 logs, curves (+ * checkpoints)
 │   └── generalization/      # Exp D domain-shift & robustness outputs
 ├── models/
 │   └── best_model.pt        # Final selected best checkpoint (Exp C3, weights only)
@@ -63,6 +65,7 @@ KhmerWrite-AI/
 │   └── vocabulary.py
 ├── tests/
 │   └── test_pipeline.py
+├── samples/                 # 3 test-set line images + labels.tsv for quick demos
 ├── predict.py               # Final single-line recognition CLI script
 ├── requirements.txt
 └── README.md
@@ -71,6 +74,8 @@ KhmerWrite-AI/
 ---
 
 ## 3. Setup Instructions
+
+Requires **Python 3.10+** and **PyTorch 2.3+** (developed on Python 3.11, PyTorch 2.11, CUDA 12.6).
 
 ```bash
 git clone https://github.com/phearunpo101/khmer-handwriting-recognition.git
@@ -92,12 +97,12 @@ pip install -r requirements.txt
 | Raw dataset images (`data/raw/`) | No | `python src/download_data.py --output-dir data/raw` |
 | Per-experiment checkpoints (`experiments/**/*.pt`) | No | Re-train with the configs below |
 
-You can run `predict.py` right after cloning. You only need to download the dataset to train or evaluate.
+You can run `predict.py` on the images in `samples/` right after cloning. You only need to download the dataset to train or evaluate.
 
-Verify PyTorch CUDA support:
+(Optional) check PyTorch and GPU support:
 
-```powershell
-python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```bash
+python -c "import torch; print(torch.__version__, 'CUDA:', torch.cuda.is_available())"
 ```
 
 ---
@@ -127,16 +132,24 @@ python -m src.generalization_analysis --checkpoint models/best_model.pt --output
 ```
 
 ### Recognize a Handwritten Khmer Line (`predict.py`)
-```powershell
-python predict.py --image data/raw/test/1203.jpg --checkpoint models/best_model.pt --show-time
+```bash
+python predict.py --image samples/1203.jpg --show-time
 ```
 
-Expected output (the ground-truth label of `1203.jpg` is `I ពន្យល់ពាក្យ`, where `I` is a section numeral):
+Expected output (the label of `1203.jpg` is `I ពន្យល់ពាក្យ`, where `I` is a section numeral):
 ```text
 Recognized Khmer text: I ពន្យល់ពាក្យ
 ```
 
-You can also pass any of your own single-line images: `python predict.py --image path/to/line.png`.
+More samples (true labels are in `samples/labels.tsv`):
+
+| Image | Ground truth | Model output | CER |
+|---|---|---|---:|
+| `samples/1203.jpg` | I ពន្យល់ពាក្យ | I ពន្យល់ពាក្យ | 0.0% |
+| `samples/210.jpg` | -ខ្ញុំទៅរៀននៅស្នឹង គេទៅរៀននៅភ្នំសំពៅ | -ខ្ញុំទៅរៀននៅស្នឹងគេទៅរៀនភ្នំសំពៅ | 8.3% |
+| `samples/817.jpg` | ស្រាយបញ្ហាដោយប្រើកម្លាំងបាយអ្នកណាខ្លាំងអ្នកនោះជាអ្នកឈ្នះ នោះប្រាកដណាស់ | ស្រាយបញ្ហាដោយប្រើ តែកម្លាំងបានអ្នកខ្លាំងជាអ្នកឈ្នះនោះប្រាកដណាស់ | 20.0% |
+
+You can also pass your own single-line images: `python predict.py --image path/to/line.png` (add `--device cpu` if you have no GPU).
 
 ### Build Word (`.docx`) Reports
 ```powershell
@@ -156,7 +169,7 @@ python -m pytest -v
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Exp A: Baseline | No | 256 | 16 | 1.0e-3 | 24.26% | 35.54% | 87.50% |
 | Exp B: Augmentation | Yes | 256 | 16 | 1.0e-3 | 21.58% | 31.14% | 85.03% |
-| Exp C1: LR=5e-4 + Cosine | Yes | 256 | 16 | 5.0e-4 | 21.57% | 31.78% | 83.95% |
+| Exp C1: LR=5e-4 + Cosine | Yes | 256 | 16 | 5.0e-4 | 21.57% | 31.77% | 83.95% |
 | Exp C2: Hidden=384 | Yes | 384 | 16 | 1.0e-3 | 21.58% | 30.98% | 85.34% |
 | **Exp C3: Batch=32, LR=1.5e-3** | **Yes** | **256** | **32** | **1.5e-3** | **21.32%** | **31.01%** | **83.95%** |
 
@@ -165,6 +178,7 @@ python -m pytest -v
 - **Khmer Orthographic Cluster WER:** `33.11%`
 - **Whitespace/Punctuation Segment WER:** `81.05%`
 - **Exact Line Accuracy:** `4.84%` (`21.31%` on short lines of 1–25 chars)
+- **CER by line length:** short 1–25 chars `14.59%` · medium 26–50 `21.78%` · long 51–80 `24.19%` · very long 81+ `47.38%`
 - **Average Inference Time:** `18.19 ms/image` on NVIDIA RTX 4050 GPU (model forward pass + decoding only; excludes image loading/preprocessing and one-time model loading)
 
 ---
@@ -175,10 +189,11 @@ python -m pytest -v
 - Images are resized to height 64 px and capped at width 1280 px, so very long lines (roughly the top 5%) are horizontally compressed.
 - Differences between Exp B, C1, C2 and C3 (21.32–21.58% Val CER) are within single-seed run-to-run noise.
 - Greedy CTC decoding without a language model.
+- The final model (Exp C3) reached its best validation CER at epoch 59 of 60, so longer training may improve it further.
 
 ---
 
 ## 7. Acknowledgements
 
-- Dataset: [`Thareah/khmer-handwriting`](https://huggingface.co/datasets/Thareah/khmer-handwriting) on Hugging Face. Please follow the dataset's own license and terms when reusing the data.
+- Dataset: [`Thareah/khmer-handwriting`](https://huggingface.co/datasets/Thareah/khmer-handwriting) on Hugging Face (MIT License). The images in `samples/` come from this dataset's test split.
 - Royal University of Phnom Penh (RUPP), Information Technology Engineering.
