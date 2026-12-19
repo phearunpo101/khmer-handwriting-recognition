@@ -73,8 +73,8 @@ KhmerWrite-AI/
 ## 3. Setup Instructions
 
 ```bash
-git clone https://github.com/<your-username>/KhmerWrite-AI.git
-cd KhmerWrite-AI
+git clone https://github.com/phearunpo101/khmer-handwriting-recognition.git
+cd khmer-handwriting-recognition
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
